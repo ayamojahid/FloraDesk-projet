@@ -1,7 +1,9 @@
 
-const sectionAffichage = document.querySelector('#sectionAffichage');
+const divAffichage = document.querySelector('#divAffichage');
 
+// fonction Affichage
 export function afficherAllPlants(table) {
+divAffichage.innerHTML = '';
 
     table.forEach(element => {
 
@@ -47,20 +49,28 @@ export function afficherAllPlants(table) {
         // creation des boutons modifier et supprimer 
 
         const divBtn = document.createElement('div');
+        divBtn.className='flex justify-between'
+
 
         const  btnModifier = document.createElement('button');
         btnModifier.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Modifier';
-         btnModifier.className = "block bg-slate-600 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer";
+        btnModifier.className = "btnModifier  bg-slate-600 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer";
         btnModifier.dataset.id=element.id;
         
 
         const  btnSupprimer = document.createElement('button');
         btnSupprimer.innerHTML = '<i class="fa-solid fa-trash-can"></i>Supprimer';
-        btnSupprimer.className = "btnSupprimer block bg-red-700 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer"
+        btnSupprimer.className = "btnSupprimer  bg-red-700 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer"
         btnSupprimer.dataset.id=element.id;
         
         divBtn.append(btnModifier , btnSupprimer);
         divElementPlants.appendChild(divBtn)
-        sectionAffichage.append(divElementPlants);
+        divAffichage.append(divElementPlants);
     });
+}
+
+
+// fonction modifier
+export function modifierAllPlants(table) {
+
 }
