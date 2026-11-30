@@ -1,15 +1,9 @@
 
-import { plants } from '../data/plants.js';
-
-const tablePlants = plants;
-// console.log(tablePlants)
-
-
 const sectionAffichage = document.querySelector('#sectionAffichage');
 
-export function afficherAllPlants() {
+export function afficherAllPlants(table) {
 
-    tablePlants.forEach(element => {
+    table.forEach(element => {
 
         const divElementPlants = document.createElement('div');
         divElementPlants.classList = 'rounded-xl bg-white border border-gray-200 shadow-sm p-2';
@@ -50,7 +44,23 @@ export function afficherAllPlants() {
             divElementPlants.append(quantity);
         }
 
+        // creation des boutons modifier et supprimer 
+
+        const divBtn = document.createElement('div');
+
+        const  btnModifier = document.createElement('button');
+        btnModifier.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Modifier';
+         btnModifier.className = "block bg-slate-600 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer";
+        btnModifier.dataset.id=element.id;
         
+
+        const  btnSupprimer = document.createElement('button');
+        btnSupprimer.innerHTML = '<i class="fa-solid fa-trash-can"></i>Supprimer';
+        btnSupprimer.className = "btnSupprimer block bg-red-700 text-white px-3 py-1 rounded-lg mt-4 cursor-pointer"
+        btnSupprimer.dataset.id=element.id;
+        
+        divBtn.append(btnModifier , btnSupprimer);
+        divElementPlants.appendChild(divBtn)
         sectionAffichage.append(divElementPlants);
     });
 }
