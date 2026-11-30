@@ -16,12 +16,13 @@ if(btnSupprimer) {
     // console.log(btnSupprimer.dataset.id)
     const idBtnSupprimer = btnSupprimer.dataset.id;
     console.log(idBtnSupprimer)
-  const idAsupprimer =  plants.findIndex((opt)=>{
+  const indexASupprimer =  plants.findIndex((opt)=>{
         return  idBtnSupprimer === opt.id;
     })
-    plants.splice(idAsupprimer , 1);
-    console.log(plants)
-    afficherAllPlants(plants);
-    console.log(idAsupprimer)
+    if (indexASupprimer !== -1) {
+            plants.splice(indexASupprimer, 1);
+            console.log(plants);
+            afficherAllPlants(plants);
+        }
 }
 })
