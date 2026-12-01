@@ -191,10 +191,20 @@ calculePrix = element.quantity * element.price + calculePrix;
 }
 
 
+
+// Fonction rechercher par input 
 const recherchePlante = document.querySelector("#recherchePlante");
 
 export function RecherchePlante(table){
 
 const element = recherchePlante.value.trim().toLowerCase();
-console.log(element)
+
+const NewRecherche = table.filter((opt)=>{
+    return opt.name.trim().toLowerCase().includes(element)
+})
+
+afficherAllPlants(NewRecherche)
+console.log(NewRecherche);
+
+console.log(element);
 }

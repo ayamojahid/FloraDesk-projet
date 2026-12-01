@@ -1,4 +1,4 @@
-import {afficherAllPlants , AjouterPlante ,AffichageBordTable} from './ui.js'
+import {afficherAllPlants , AjouterPlante ,AffichageBordTable , RecherchePlante } from './ui.js'
 
 import { plants } from '../data/plants.js';
 
@@ -8,6 +8,8 @@ const divAffichage = document.querySelector('#divAffichage');
 // affichages des plants
 afficherAllPlants(plants);
 AffichageBordTable(plants)
+
+
 
 // supprimer un element
 divAffichage.addEventListener('click' , (e)=>{
@@ -107,3 +109,11 @@ console.log(plants);
 })
 } })
 
+
+
+// rechercher
+const recherchePlante = document.querySelector("#recherchePlante");
+
+recherchePlante.addEventListener('input' , ()=>{
+RecherchePlante(plants);    
+})
