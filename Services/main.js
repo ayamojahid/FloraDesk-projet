@@ -86,6 +86,25 @@ if(btnModifier) {
      document.querySelector('[name="image"]').value = plants[indexModifier].image
 
 
-}
- 
+const modifierPlantsBtn = document.querySelector('#btn-modifierInModal');
+console.log(modifierPlantsBtn)
+modifierPlantsBtn.addEventListener('click', ()=>{
+
+plants[indexModifier].name = document.querySelector('[name="nom"]').value ;
+plants[indexModifier].category = document.querySelector('[name="category"]').value;
+plants[indexModifier].exposition =  document.querySelector('[name="exposition"]').value;
+plants[indexModifier].quantity = document.querySelector('[name="quantity"]').value
+plants[indexModifier].price = document.querySelector('[name="price"]').value
+plants[indexModifier].image = document.querySelector('[name="image"]').value
+
+afficherAllPlants(plants);
+modal.close();
+Swal.fire({
+  title: "Votre modification est bien fait !",
+  text: "You clicked the button!",
+  icon: "success"
+});
+console.log(plants);
 })
+} })
+
