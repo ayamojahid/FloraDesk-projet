@@ -34,11 +34,7 @@
             </a>
         </nav>
 
-        <!-- btn de ajouter une plante -->
-        <button type="button" class="bg-green-600 text-white px-4 py-2 rounded-lg cursor-pointer" id="btn-Ajout"> <i class="fa-solid fa-plus"></i>
-          Ajouter une plante
-        </button>
-    
+   
 
     </div>
 </header>
@@ -107,6 +103,15 @@
 
 
 <section id="sectionAffichage" class="flex flex-wrap p-6 gap-9 m-5 ">
+    <div>
+
+
+          <!-- btn de ajouter une plante -->
+        <button id="btnAjout" type="button" class="bg-green-600 text-white px-4 py-2 rounded-lg cursor-pointer" id="btn-AjoutModal"> <i class="fa-solid fa-plus"></i>
+          Ajouter une plante
+        </button>
+    </div>
+       
     
     <div id="divAffichage" class="flex flex-wrap p-6 gap-9 m-5 "></div>
 </section>
@@ -114,6 +119,64 @@
 
 
 
+
+<dialog id="dialogAjout" class="p-6">
+
+   <form id="formModalAjoute" >
+<div class="flex flex-col gap-4">
+
+    <div>
+    <label for="nom"></label>Nom
+    <input type="search" id="nom" class="border-1 border-gray-400" placeholder="nom de plante" name="nom">
+   </form>
+    </div>
+
+   
+    <div >
+                <select id="categoryFilter" name="category">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                </select>
+            </div>
+
+     <div>
+    <label for="exposition"></label>Exposition
+    <input type="search" id="exposition" class="border-1 border-gray-400" placeholder="Exposition" name="exposition">
+   </form>
+    </div>
+
+     <div>
+    <label for="quantite"></label>Quantité
+    <input type="number" id="quantite" class="border-1 border-gray-400" placeholder="Votre Quantite" name="quantity">
+   </form>
+    </div>
+
+    <div>
+    <label for="prix"></label>Prix unitaire
+    <input type="number" id="prix" class="border-1 border-gray-400" placeholder="Prix en (DH)" name="price">
+   </form>
+    </div>
+
+    <div>
+    <label for="image"></label>URL image (optionnelle)
+    <input type="search" id="image" class="border-1 border-gray-400" placeholder="image link" name="image">
+      </div>
+    
+
+  <div class="flex justify-between"> 
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg cursor-pointer" id="btnAjoutPlante">Ajouter</button>
+    <button type="button"  id="btn-closeModal" class="bg-red-400 text-white px-4 py-2 rounded-lg cursor-pointer">Annuler</button>
+  </div>
+
+  </div>
+   </form>
+   
+
+</dialog>
 
 
 

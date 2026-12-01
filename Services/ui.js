@@ -69,8 +69,40 @@ divAffichage.innerHTML = '';
     });
 }
 
+const nomInput = document.querySelector('[name="nom"]');
+const categoryInput = document.querySelector('[name="category"]');
+const expositionInput = document.querySelector('[name="exposition"]');
+const quantityInput = document.querySelector('[name="quantity"]');
+const priceInput = document.querySelector('[name="price"]');
+const imageInput = document.querySelector('[name="image"]');
 
-// fonction modifier
-export function modifierAllPlants(table) {
+export function regexModal() {
 
+    const RejexText = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
+    const RejexNumber = /^\d+$/;
+    const RejexPrice = /^\d+(\.\d{1,2})?$/;
+    const RejexImage = /^https?:\/\/.+/;
+
+    const ValidNom = RejexText.test(nomInput.value.trim());
+    const ValidCategory = categoryInput.value !=="";
+    const ValidExposition = RejexText.test(expositionInput.value.trim());
+    const ValidQuantity = RejexNumber.test()
+}
+
+
+// fonction Ajouter modal
+export function AjouterPlante(table) {
+console.log(table)
+const newPlantes ={
+    "id" : Date.now() ,
+    "nom" : nomInput.value,
+    "category" : categoryInput.value,
+    "exposition" : expositionInput.value,
+    "quantity" : quantityInput.value,
+    "price" : priceInput.value,
+    "image" : imageInput.value,
+}
+
+table.push(newPlantes);
+console.log(table);
 }

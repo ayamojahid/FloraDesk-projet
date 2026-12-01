@@ -1,4 +1,4 @@
-import {afficherAllPlants} from './ui.js'
+import {afficherAllPlants , AjouterPlante} from './ui.js'
 
 import { plants } from '../data/plants.js';
 
@@ -25,4 +25,27 @@ if(btnSupprimer) {
             afficherAllPlants(plants);
         }
 }
+})
+
+// Ouvrir et close modal 
+const modal = document.querySelector('#dialogAjout');
+
+const btnAjoutModal = document.querySelector('#btnAjout');
+
+btnAjoutModal.addEventListener('click' ,()=> modal.showModal());
+
+const btncloseModal = document.querySelector('#btn-closeModal')
+
+btncloseModal.addEventListener('click' , ()=> modal.close())
+
+
+
+// Ajouter
+const formModalAjout = document.querySelector("#formModalAjoute");
+
+
+
+formModalAjout.addEventListener('submit' , (e)=>{
+e.preventDefault();
+AjouterPlante(plants)
 })
