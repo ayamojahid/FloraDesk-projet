@@ -21,12 +21,32 @@ if(btnSupprimer) {
   const indexASupprimer =  plants.findIndex((opt)=>{
         return  idBtnSupprimer === opt.id;
     })
-    if (indexASupprimer !== -1) {
+    Swal.fire({
+    title: "Vous êtes sûr ?",
+    text: "Voulez-vous supprimer cette tâche ?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Oui, supprimer"
+}).then((result)=>{
+     if (result.isConfirmed) {
+         if (indexASupprimer !== -1) {
             plants.splice(indexASupprimer, 1);
             console.log(plants);
             afficherAllPlants(plants);
             AffichageBordTable(plants)
+            
+              Swal.fire({
+                        title: "Supprimée !",
+                        text: "Votre plante a été supprimée.",
+                        icon: "success"
+                    });
         }
+     }
+
+})
+   
 }
 })
 
@@ -117,3 +137,5 @@ const recherchePlante = document.querySelector("#recherchePlante");
 recherchePlante.addEventListener('input' , ()=>{
 RecherchePlante(plants);    
 })
+
+
