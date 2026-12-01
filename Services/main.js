@@ -63,3 +63,29 @@ Swal.fire({
 
 
 // Modifier 
+divAffichage.addEventListener('click' , (e)=>{
+const btnModifier = e.target.closest(".btnModifier");
+if(btnModifier) {
+    console.log(btnModifier.dataset.id);
+    const idModifier = btnModifier.dataset.id;
+    modal.showModal();
+    document.querySelector('#btnAjoutPlante').hidden = true;
+    document.querySelector('#btn-modifierInModal').hidden = false;
+    
+    const indexModifier = plants.findIndex((opt)=>{
+        return idModifier === opt.id
+    })
+
+    console.log(plants[indexModifier]);
+
+     document.querySelector('[name="nom"]').value = plants[indexModifier].name;
+     document.querySelector('[name="category"]').value = plants[indexModifier].category
+     document.querySelector('[name="exposition"]').value = plants[indexModifier].exposition
+     document.querySelector('[name="quantity"]').value = plants[indexModifier].quantity
+     document.querySelector('[name="price"]').value = plants[indexModifier].price
+     document.querySelector('[name="image"]').value = plants[indexModifier].image
+
+
+}
+ 
+})

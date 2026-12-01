@@ -144,3 +144,7 @@ return true
 
 
 
+// fonction Modifier 
+export function ModifierPlante(table) {
+    
+}
