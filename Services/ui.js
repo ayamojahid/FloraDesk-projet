@@ -86,23 +86,50 @@ export function regexModal() {
     const ValidNom = RejexText.test(nomInput.value.trim());
     const ValidCategory = categoryInput.value !=="";
     const ValidExposition = RejexText.test(expositionInput.value.trim());
-    const ValidQuantity = RejexNumber.test()
+    const ValidQuantity = RejexNumber.test(quantityInput.value.trim());
+    const ValidPrice = RejexPrice.test(priceInput.value.trim());
+    const ValidImage = RejexImage.test(imageInput.value.trim());
+
+    if(ValidNom) {
+          nomInput.style.borderColor='green';}
+    else{ nomInput.style.borderColor='red'  }
+
+   categoryInput.style.borderColor= ValidCategory ? 'green' : 'red';
+   expositionInput.style.borderColor = ValidExposition ? 'green' : 'red';
+   quantityInput.style.borderColor = ValidQuantity ? 'green' : 'red';
+   priceInput.style.borderColor = ValidPrice ? 'green' : 'red';
+   imageInput.style.borderColor = ValidImage ? 'green' : 'red';
+
+    return ValidNom && ValidCategory && ValidExposition && ValidQuantity && ValidPrice && ValidImage ;
 }
 
 
 // fonction Ajouter modal
 export function AjouterPlante(table) {
 console.log(table)
-const newPlantes ={
-    "id" : Date.now() ,
-    "nom" : nomInput.value,
+
+if(regexModal) {
+     
+const newPlantes = {
+     "id" : String(Date.now()),
+    "name" : nomInput.value,
     "category" : categoryInput.value,
     "exposition" : expositionInput.value,
-    "quantity" : quantityInput.value,
-    "price" : priceInput.value,
+     'quantity' : quantityInput.value,
+     'price' : priceInput.value,
     "image" : imageInput.value,
 }
 
+console.log(newPlantes);
+console.log(table)
+
 table.push(newPlantes);
-console.log(table);
+console.log(table)
+
+console.log(newPlantes);
+
+    }
+
+
+
 }

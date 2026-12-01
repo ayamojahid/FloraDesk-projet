@@ -47,5 +47,14 @@ const formModalAjout = document.querySelector("#formModalAjoute");
 
 formModalAjout.addEventListener('submit' , (e)=>{
 e.preventDefault();
+
 AjouterPlante(plants)
+afficherAllPlants(plants)
+modal.close();
+Swal.fire({
+  title: "Plante creer avec success!",
+  text: "You clicked the button!",
+  icon: "success"
+});
+
 })
