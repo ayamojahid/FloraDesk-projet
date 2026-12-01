@@ -1,4 +1,4 @@
-import {afficherAllPlants , AjouterPlante} from './ui.js'
+import {afficherAllPlants , AjouterPlante ,AffichageBordTable} from './ui.js'
 
 import { plants } from '../data/plants.js';
 
@@ -7,7 +7,7 @@ const divAffichage = document.querySelector('#divAffichage');
 
 // affichages des plants
 afficherAllPlants(plants);
-
+AffichageBordTable(plants)
 
 // supprimer un element
 divAffichage.addEventListener('click' , (e)=>{
@@ -23,6 +23,7 @@ if(btnSupprimer) {
             plants.splice(indexASupprimer, 1);
             console.log(plants);
             afficherAllPlants(plants);
+            AffichageBordTable(plants)
         }
 }
 })
@@ -44,21 +45,19 @@ btncloseModal.addEventListener('click' , ()=> modal.close())
 const formModalAjout = document.querySelector("#formModalAjoute");
 
 
-
+// Ajouter
 formModalAjout.addEventListener('submit' , (e)=>{
 e.preventDefault();
 if(AjouterPlante(plants)) {
 afficherAllPlants(plants)
+AffichageBordTable(plants)
 modal.close();
 Swal.fire({
   title: "Plante creer avec success!",
   text: "You clicked the button!",
   icon: "success"
 });
-
 }
-
-
 })
 
 

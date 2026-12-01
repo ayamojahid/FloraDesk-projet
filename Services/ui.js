@@ -1,11 +1,14 @@
 
 const divAffichage = document.querySelector('#divAffichage');
 
+
 // fonction Affichage
 export function afficherAllPlants(table) {
 divAffichage.innerHTML = '';
 
+
     table.forEach(element => {
+
 
         const divElementPlants = document.createElement('div');
         divElementPlants.classList = 'rounded-xl bg-white border border-gray-200 shadow-sm p-2';
@@ -66,6 +69,9 @@ divAffichage.innerHTML = '';
         divBtn.append(btnModifier , btnSupprimer);
         divElementPlants.appendChild(divBtn)
         divAffichage.append(divElementPlants);
+
+        
+
     });
 }
 
@@ -144,7 +150,43 @@ return true
 
 
 
-// fonction Modifier 
-export function ModifierPlante(table) {
-    
+
+
+
+export function AffichageBordTable(table) {
+
+const reference = document.querySelector('#reference');
+const quantiteGloble = document.querySelector('#quantiteGlobale');
+const Prixtotal = document.querySelector('#Prixtotal');
+
+reference.textContent="";
+quantiteGloble.textContent="";
+Prixtotal.textContent="";
+
+reference.textContent =  table.length;
+
+let QU = 0
+let calculePrix = 0;
+
+
+table.forEach((element)=>{
+QU += element.quantity;
+
+
+calculePrix = element.quantity * element.price + calculePrix;
+
+ quantiteGloble.textContent =QU;
+ Prixtotal.textContent = `${calculePrix} DH` ;
+         
+
+// console.log(calculePrix)
+
+
+//  console.log(QU)
+
+
+// console.log(typeof(element.quantity))
+})
+
+
 }
