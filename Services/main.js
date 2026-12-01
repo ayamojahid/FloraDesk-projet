@@ -138,11 +138,13 @@ console.log(plants);
 const btnReset = document.querySelector('#btn-reset');
 const recherchePlante = document.querySelector("#recherchePlante");
 const categoris = document.querySelector('#categoris');
+const triSelect = document.querySelector('#tri');
 
 btnReset.addEventListener('click' , ()=>{
     afficherAllPlants(plants);
     recherchePlante.value="";
     categoris.value='all';
+    triSelect.value='all';
 })
 
 
