@@ -47,8 +47,7 @@ const formModalAjout = document.querySelector("#formModalAjoute");
 
 formModalAjout.addEventListener('submit' , (e)=>{
 e.preventDefault();
-
-AjouterPlante(plants)
+if(AjouterPlante(plants)) {
 afficherAllPlants(plants)
 modal.close();
 Swal.fire({
@@ -57,4 +56,10 @@ Swal.fire({
   icon: "success"
 });
 
+}
+
+
 })
+
+
+// Modifier 

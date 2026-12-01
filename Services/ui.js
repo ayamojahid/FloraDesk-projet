@@ -76,6 +76,8 @@ const quantityInput = document.querySelector('[name="quantity"]');
 const priceInput = document.querySelector('[name="price"]');
 const imageInput = document.querySelector('[name="image"]');
 
+
+// regex des inputs
 export function regexModal() {
 
     const RejexText = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
@@ -90,15 +92,21 @@ export function regexModal() {
     const ValidPrice = RejexPrice.test(priceInput.value.trim());
     const ValidImage = RejexImage.test(imageInput.value.trim());
 
+    
     if(ValidNom) {
           nomInput.style.borderColor='green';}
     else{ nomInput.style.borderColor='red'  }
 
    categoryInput.style.borderColor= ValidCategory ? 'green' : 'red';
+
    expositionInput.style.borderColor = ValidExposition ? 'green' : 'red';
+
    quantityInput.style.borderColor = ValidQuantity ? 'green' : 'red';
+
    priceInput.style.borderColor = ValidPrice ? 'green' : 'red';
    imageInput.style.borderColor = ValidImage ? 'green' : 'red';
+
+//    console.log({ ValidNom, ValidCategory,  ValidExposition,    ValidQuantity,  ValidPrice, ValidImage });
 
     return ValidNom && ValidCategory && ValidExposition && ValidQuantity && ValidPrice && ValidImage ;
 }
@@ -108,7 +116,11 @@ export function regexModal() {
 export function AjouterPlante(table) {
 console.log(table)
 
-if(regexModal) {
+if(!regexModal()) {
+    return false 
+}
+
+else {
      
 const newPlantes = {
      "id" : String(Date.now()),
@@ -120,16 +132,15 @@ const newPlantes = {
     "image" : imageInput.value,
 }
 
-console.log(newPlantes);
-console.log(table)
+
 
 table.push(newPlantes);
-console.log(table)
 
-console.log(newPlantes);
+// console.log(newPlantes);
+// console.log(table)
 
-    }
+return true 
+    } }
 
 
 
-}
