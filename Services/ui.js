@@ -1,4 +1,3 @@
-
 const divAffichage = document.querySelector('#divAffichage');
 
 
@@ -189,4 +188,13 @@ calculePrix = element.quantity * element.price + calculePrix;
 })
 
 
+}
+
+
+const recherchePlante = document.querySelector("#recherchePlante");
+
+export function RecherchePlante(table){
+
+const element = recherchePlante.value.trim().toLowerCase();
+console.log(element)
 }

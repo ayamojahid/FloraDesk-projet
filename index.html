@@ -15,102 +15,145 @@
 
 
 
-<header class="bg-white  border-b border-gray-200">
-    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
 
-        <!-- le logo -->
-        <a href="index.html" class="text-2xl font-bold text-green-800">
-            <i class="fa-solid fa-seedling"></i>
-            FloraDesk </a>
+<header class="bg-[#202B3C] border-b border-[#34445A]">
+    <div class="container mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
 
-        <!-- les links -->
+        <!-- Logo -->
+        <a href="index.html" class="text-2xl font-bold text-white">
+            <i class="fa-solid fa-seedling text-[#5EEAD4] mr-2"></i>
+            FloraDesk
+        </a>
+
+        <!-- Navigation -->
         <nav class="flex items-center gap-6">
-            <a href="#" class="text-green-800 font-medium hover:text-green-600">
+            <a href="#" class="text-[#5EEAD4] font-semibold hover:text-white transition">
+                <i class="fa-solid fa-house mr-1"></i>
                 Accueil
             </a>
 
-            <a href="#" class="text-gray-600 hover:text-green-700">
+            <a href="#" class="text-gray-300 hover:text-[#5EEAD4] transition">
+                <i class="fa-solid fa-cloud-sun mr-1"></i>
                 Météo
             </a>
         </nav>
-
-   
 
     </div>
 </header>
 
 
-<section id="tableauBord">
-    <div class="flex px-6 py-4 justify-between items-center">
 
-    <div>
-    <h6>Références</h6>
-    <span id="reference"></span>
+
+
+
+<section id="tableauBord" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 px-4 sm:px-6 py-5">
+<!-- reference -->
+    <div class="flex-1 bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-boxes-stacked text-blue-600"></i>
+            <h6 class="text-gray-500 text-sm">Références</h6>
+        </div>
+        <span id="reference" class="text-2xl font-bold text-gray-800">0</span>
+    </div>
+<!-- quantite globale -->
+    <div class="flex-1 bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-cubes text-green-600"></i>
+            <h6 class="text-gray-500 text-sm">Quantité globale</h6>
+        </div>
+        <span id="quantiteGlobale" class="text-2xl font-bold text-gray-800">0</span>
+    </div>
+<!-- valeur finance le prix * qunatite -->
+    <div class="flex-1 bg-white rounded-lg shadow-sm border border-gray-200 p-5">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-wallet text-amber-600"></i>
+            <h6 class="text-gray-500 text-sm">Valeur financière totale</h6>
+        </div>
+        <span id="Prixtotal" class="text-2xl font-bold text-gray-800">0 DH</span>
     </div>
 
-    <div>
-        <h6>Quantité globale</h6>
-        <span id="quantiteGlobale"></span>
-    </div>
-
-    <div>
-        <h6>Valeur financière totale </h6>
-        <span id="Prixtotal"></span>
-    </div>
-
-
-    </div>
-    
-</section>
-
-<section id="sectionFiltrage">
-
-    <div class="px-6 py-4 flex justify-between items-center">
-    <!-- rechercher une plante  -->
-     <div>
-         <label for="recherchePlante">Rechercher une plante </label>
-        <input type="search" id="recherchePlante" placeholder="Nom A chercher">
-    </div>
-
-    <!-- les categoris -->
-    <div>
-        <select name="" id="categoris">
-            <option value="">Catégorie</option>
-        </select>
-    </div>
-
-    <!-- le trie -->
-    <div>
-        <select name="" id="tri">
-            <option value="null">Trier Par</option>
-            <option value="nomAZ">Nom (A-Z)</option>
-            <option value="nomZA">Nom (Z-A)</option>
-            <option value="prixCroissant">Prix croissant</option>
-            <option value="prixDecroissant">Quantité en stock</option>
-        </select>
-    </div>
-
-    <!-- btn reset -->
-    <button id="btn-reset" class="bg-green-700 text-white px-4 py-2 cursor-pointer rounded-lg">Reinitialiser</button>
-
-
-
-    </div>
-    
-   
 </section>
 
 
 
-<section id="sectionAffichage" class="flex flex-wrap p-6 gap-9 m-5 ">
+
+
+<section id="sectionFiltrage" class="bg-white border border-gray-200 rounded-xl shadow-sm mx-4 sm:mx-6 my-4">
+
+   <div class="px-4 sm:px-5 py-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-end gap-4 flex-wrap">
+
+        <!-- recherche -->
+        <div class="flex flex-col gap-2 flex-1">
+            <label for="recherchePlante" class="text-sm font-medium text-gray-700">
+                <i class="fa-solid fa-magnifying-glass mr-1 text-green-700"></i>
+                Rechercher une plante
+            </label>
+            <input type="search" id="recherchePlante" placeholder="Nom à chercher..."
+                class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-green-600">
+        </div>
+
+        <!-- categories  -->
+        <div class="flex flex-col gap-2 flex-1">
+            <label class="text-sm font-medium text-gray-700">Catégorie</label>
+            <select id="categoris" class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-green-600">
+                <option value="">Toutes les catégories</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+            </select>
+        </div>
+
+        <!-- le tri  -->
+        <div class="flex flex-col gap-2 flex-1">
+            <label class="text-sm font-medium text-gray-700">Trier par</label>
+            <select id="tri" class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-green-600">
+                    <option value="">Trier par</option>
+                    <option value="name-cr">Nom (A-Z)</option>
+                    <option value="name-desc">Nom (Z-A)</option>
+                    <option value="price-cr">Prix (croissant)</option>
+                    <option value="price-desc">Prix (décroissant)</option>
+                    <option value="quantity-cr">Quantité (croissante)</option>
+                    <option value="quantity-desc">Quantité (décroissante)</option>
+            </select>
+        </div>
+
+        <!-- reinetialiser -->
+      <button id="btn-reset"
+    class="bg-[#202B3C] hover:bg-[#34445A] text-white px-5 py-2 rounded-lg cursor-pointer transition w-full sm:w-auto"
+    <i class="fa-solid fa-rotate-left mr-1"></i>
+    Réinitialiser
+</button>
+
+    </div>
+</section>
+
+
+
+
+<section id="sectionAffichage" class="m-3 sm:m-5">
+  
+
+
+       
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 px-4 sm:px-6 py-4">
+
     <div>
-
-
+        <h2 class="text-xl font-bold text-[#202B3C]">Gestion des plantes</h2>
+        <p class="text-sm text-gray-500">Gérez et organisez votre collection de plantes</p>
+    </div>
           <!-- btn de ajouter une plante -->
-        <button id="btnAjout" type="button" class="bg-green-600 text-white px-4 py-2 rounded-lg cursor-pointer" id="btn-AjoutModal"> <i class="fa-solid fa-plus"></i>
-          Ajouter une plante
-        </button>
-    </div>
+
+          <div>
+    <button id="btnAjout" type="button"
+       class="bg-[#202B3C] hover:bg-[#34445A] text-white px-5 py-2.5 rounded-lg cursor-pointer w-full sm:w-auto"
+        <i class="fa-solid fa-plus text-[#5EEAD4] mr-1"></i>
+        Ajouter une plante
+    </button>
+</div>
+</div>
+
        
     
     <div id="divAffichage" class="flex flex-wrap p-6 gap-9 m-5 "></div>
@@ -120,21 +163,33 @@
 
 
 
-<dialog id="dialogAjout" class="p-6">
 
-   <form id="formModalAjoute" >
-<div class="flex flex-col gap-4">
+<dialog id="dialogAjout" class="p-0 rounded-xl shadow-xl w-full max-w-md backdrop:bg-black/50">
 
-    <div>
-    <label for="nom"></label>Nom
-    <input type="search" id="nom" class="border-1 border-gray-400" placeholder="nom de plante" name="nom">
-   
-    </div>
+    <form id="formModalAjoute" class="p-6">
 
-   
-    <div >
-                <select id="categoryFilter" name="category">
-                    <option value="">Toutes les catégories</option>
+        <!-- Titre -->
+        <div class="mb-6">
+            <h2 class="text-xl font-bold text-[#202B3C]">
+                <i class="fa-solid fa-seedling text-teal-500 mr-2"></i>
+                Gestion des plantes
+            </h2>
+            <p class="text-sm text-gray-500 mt-1">Remplissez les informations de la plante.</p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+
+            <div class="flex flex-col gap-1">
+                <label for="nom" class="text-sm font-medium text-gray-700">Nom de la plante</label>
+                <input type="text" id="nom" name="nom" placeholder="Nom de plante"
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-teal-500">
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label for="categoryFilter" class="text-sm font-medium text-gray-700">Catégorie</label>
+                <select id="categoryFilter" name="category"
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-teal-500">
+                    <option value="">Choisir une catégorie</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Plante ornementale">Plante ornementale</option>
@@ -143,40 +198,53 @@
                 </select>
             </div>
 
-     <div>
-    <label for="exposition"></label>Exposition
-    <input type="search" id="exposition" class="border-1 border-gray-400" placeholder="Exposition" name="exposition">
- 
-    </div>
+            <div class="flex flex-col gap-1">
+                <label for="exposition" class="text-sm font-medium text-gray-700">Exposition</label>
+                <input type="text" id="exposition" name="exposition" placeholder="Exposition"
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-teal-500">
+            </div>
 
-     <div>
-    <label for="quantite"></label>Quantité
-    <input type="number" id="quantite" class="border-1 border-gray-400" placeholder="Votre Quantite" name="quantity">
-  
-    </div>
+            <div class="flex flex-col gap-1">
+                <label for="quantite" class="text-sm font-medium text-gray-700">Quantité</label>
+                <input type="number" id="quantite" name="quantity" placeholder="Votre quantité"
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-teal-500">
+            </div>
 
-    <div>
-    <label for="prix"></label>Prix unitaire
-    <input type="number" id="prix" class="border-1 border-gray-400" placeholder="Prix en (DH)" name="price">
+            <div class="flex flex-col gap-1">
+                <label for="prix" class="text-sm font-medium text-gray-700">Prix unitaire (DH)</label>
+                <input type="number" id="prix" name="price" placeholder="Prix en DH"
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-teal-500">
+            </div>
 
-    </div>
+            <div class="flex flex-col gap-1">
+                <label for="image" class="text-sm font-medium text-gray-700">URL de l'image</label>
+                <input type="url" id="image" name="image" placeholder="Lien de l'image"
+                    class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-teal-500">
+            </div>
 
-    <div>
-    <label for="image"></label>URL image 
-    <input type="search" id="image" class="border-1 border-gray-400" placeholder="image link" name="image">
-      </div>
-    
+            <!-- Boutons -->
+            <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
 
-  <div class="flex justify-between"> 
-    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg cursor-pointer" id="btnAjoutPlante">Ajouter</button>
-    <button type="button"  id="btn-closeModal" class="bg-red-400 text-white px-4 py-2 rounded-lg cursor-pointer">Annuler</button>
-    <button hidden type="button"  id="btn-modifierInModal" class="bg-green-600 text-white px-4 py-2 rounded-lg cursor-pointer">Modifier</button>
-  </div>
+                <button type="button" id="btn-closeModal"
+                    class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg cursor-pointer">
+                    Annuler
+                </button>
 
-  </div>
-   </form>
-   
+                <button type="submit" id="btnAjoutPlante"
+                    class="bg-[#202B3C] hover:bg-[#34445A] text-white px-4 py-2 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-plus text-[#5EEAD4] mr-1"></i>
+                    Ajouter
+                </button>
 
+                <button hidden type="button" id="btn-modifierInModal"
+                    class="bg-[#202B3C] hover:bg-[#34445A] text-white px-4 py-2 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-pen mr-1 text-[#5EEAD4]"></i>
+                    Modifier
+                </button>
+
+            </div>
+        </div>
+    </form>
 </dialog>
 
 
