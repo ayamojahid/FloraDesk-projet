@@ -1,4 +1,4 @@
-import {afficherAllPlants , AjouterPlante ,AffichageBordTable , RecherchePlante } from './ui.js'
+import {afficherAllPlants , AjouterPlante ,AffichageBordTable , RecherchePlante , filterElementAvecCategories } from './ui.js'
 
 import { plants } from '../data/plants.js';
 
@@ -131,11 +131,31 @@ console.log(plants);
 
 
 
-// rechercher
+
+
+
+// btn reset
+const btnReset = document.querySelector('#btn-reset');
 const recherchePlante = document.querySelector("#recherchePlante");
+const categoris = document.querySelector('#categoris');
+
+btnReset.addEventListener('click' , ()=>{
+    afficherAllPlants(plants);
+    recherchePlante.value="";
+    categoris.value='all';
+})
+
+
+// rechercher
+
 
 recherchePlante.addEventListener('input' , ()=>{
 RecherchePlante(plants);    
 })
 
 
+
+// filter avec option categories
+categoris.addEventListener('change' , ()=>{
+    filterElementAvecCategories(plants);
+})

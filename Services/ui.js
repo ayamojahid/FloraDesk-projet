@@ -151,7 +151,7 @@ return true
 
 
 
-
+// affichage des element de tableaux de bord
 export function AffichageBordTable(table) {
 
 const reference = document.querySelector('#reference');
@@ -207,4 +207,23 @@ afficherAllPlants(NewRecherche)
 console.log(NewRecherche);
 
 console.log(element);
+}
+
+
+// filter les elements avec categoris
+
+const category = document.querySelector('#categoris');
+
+export function filterElementAvecCategories(table) {
+
+    
+const categoryValue = category.value;
+
+    if(categoryValue!="") {
+      const filterCategorie =  table.filter((opt)=>{
+         return opt.category === categoryValue
+        })
+        afficherAllPlants(filterCategorie)
+        console.log(filterCategorie)
+    }
 }
