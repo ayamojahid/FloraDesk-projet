@@ -8,7 +8,9 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+    <script  src="ServicesAPI/uiApi.js" type="module" defer></script>
 
+<script src="https://cdn.jsdelivr.net/npm/axios@<x.x.x>/dist/axios.min.js"></script>
 
 </head>
 <body>
@@ -39,25 +41,129 @@
 
 <main class="px-4 sm:px-6 lg:px-10 py-8 bg-[#F5F7F6] min-h-screen">
 
-    <section>
-<div class="flex justify-between">
-    <div>
-<h2>Météo de la pépinière</h2>
-    </div>
+   
+  <section class="max-w-7xl mx-auto">
+        <!-- Titre et introduction -->
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#202B3C]">
+                <i class="fa-solid fa-cloud-sun text-[#2D8B70] mr-2"></i>
+                Météo de la pépinière
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Consultez les conditions météorologiques pour mieux entretenir vos plantes.
+            </p>
+        </div>
+        <!-- Carte principale -->
+        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-5 sm:p-7">
+            <!-- Recherche ville -->
+            <div class="flex flex-col sm:flex-row justify-between gap-5 mb-8">
+                <div>
+                    <h2 class="text-lg font-bold text-[#202B3C]">
+                        Conditions météorologiques
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Découvrez la météo de votre région.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
+                    <div class="flex flex-col gap-1">
+                        <label for="ville" class="text-sm font-semibold text-gray-700">
+                            Ville
+                        </label>
+                        
+                     
 
-<div>
-<div>
-    <label for="ville"></label>Ville
-    <input type="text" id="ville">
-     <button>Afficher</button>
-</div>
-<div>
-<p>Choisiser votre ville</p>
-</div>
-</div>
+<input type="text" name="city" list="cityname"  placeholder="Veuillez Entrez une ville" id="ville"  class="border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:border-[#2D8B70] focus:ring-2 focus:ring-[#5EEAD4]/30" >
+    <datalist id="cityname">
+    </datalist>
 
-</div>
+
+                    </div>
+                    <button
+                        id="btnMeteo"
+                        type="button"
+                        class="bg-[#202B3C] hover:bg-[#34445A] text-white px-5 py-2.5 rounded-lg transition cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass mr-2 text-[#5EEAD4]"></i>
+                        Afficher
+                    </button>
+                </div>
+            </div>
+            <!-- Informations de la ville -->
+            <div class="mb-5">
+                <h2 id="nomVille" class="text-xl font-bold text-[#202B3C]">
+                    Berkane, Oriental, Maroc
+                </h2>
+                <p id="descriptionMeteo" class="text-sm text-gray-500 mt-1">
+                    <i class="fa-solid fa-cloud text-[#2D8B70] mr-1"></i>
+                    Partiellement nuageux
+                </p>
+            </div>
+            <!-- Cartes météo -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Température -->
+                <div class="bg-[#F0F7F4] border border-[#DCEBE4] rounded-xl p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-sm font-medium text-gray-600">
+                            Température
+                        </span>
+                        <i class="fa-solid fa-temperature-half text-xl text-[#2D8B70]"></i>
+                    </div>
+                    <h3 id="temperature" class="text-2xl font-bold text-[#202B3C]">
+                        -- °C
+                    </h3>
+                </div>
+                <!-- Vent -->
+                <div class="bg-[#F0F7F4] border border-[#DCEBE4] rounded-xl p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-sm font-medium text-gray-600">
+                            Vent
+                        </span>
+                        <i class="fa-solid fa-wind text-xl text-[#2D8B70]"></i>
+                    </div>
+                    <h3 id="vent" class="text-2xl font-bold text-[#202B3C]">
+                        -- km/h
+                    </h3>
+                </div>
+                <!-- Précipitations -->
+                <div class="bg-[#F0F7F4] border border-[#DCEBE4] rounded-xl p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-sm font-medium text-gray-600">
+                            Précipitations
+                        </span>
+                        <i class="fa-solid fa-cloud-rain text-xl text-[#2D8B70]"></i>
+                    </div>
+                    <h3 id="precipitations" class="text-2xl font-bold text-[#202B3C]">
+                        -- mm
+                    </h3>
+                </div>
+                <!-- Risque de pluie -->
+                <div class="bg-[#F0F7F4] border border-[#DCEBE4] rounded-xl p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-sm font-medium text-gray-600">
+                            Risque de pluie
+                        </span>
+                        <i class="fa-solid fa-umbrella text-xl text-[#2D8B70]"></i>
+                    </div>
+                    <h3 id="risquePluie" class="text-2xl font-bold text-[#202B3C]">
+                        -- %
+                    </h3>
+                </div>
+            </div>
+            <!-- Conseil -->
+            <div class="mt-6 bg-[#EFF7F5] border-l-4 border-[#2D8B70] rounded-lg p-5 flex gap-3 items-start">
+                <i class="fa-solid fa-leaf text-[#2D8B70] text-xl mt-1"></i>
+                <div>
+                    <h3 class="font-bold text-[#202B3C] mb-1">
+                        Conseil d'entretien
+                    </h3>
+                    <p id="conseilMeteo" class="text-gray-600 text-sm">
+                        Les conseils d'entretien apparaîtront ici selon les conditions météorologiques.
+                    </p>
+                </div>
+            </div>
+        </div>
     </section>
+
 
 
 
