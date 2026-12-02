@@ -203,7 +203,8 @@ const NewRecherche = table.filter((opt)=>{
     return opt.name.trim().toLowerCase().includes(element)
 })
 
-afficherAllPlants(NewRecherche)
+afficherAllPlants(NewRecherche);
+AffichageBordTable(NewRecherche);
 console.log(NewRecherche);
 
 console.log(element);
@@ -224,6 +225,94 @@ const categoryValue = category.value;
          return opt.category === categoryValue
         })
         afficherAllPlants(filterCategorie)
+        AffichageBordTable(filterCategorie)
         console.log(filterCategorie)
     }
 }
+
+
+
+
+export function selectTriOptions(){
+    const sortLabel = document.querySelector('#sortLabel')
+   sortLabel.innerHTML= `
+     <select id="tri" class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-green-600">
+                    <option value="all">Trier par</option>
+                    <option value="${PLANTS_SORT_OPTIONS.NameCroissant}">Nom (A-Z)</option>
+                    <option value="${PLANTS_SORT_OPTIONS.NameDecroissant}">Nom (Z-A)</option>
+                    <option value="${PLANTS_SORT_OPTIONS.PriceCroissant}">Prix (croissant)</option>
+                    <option value="${PLANTS_SORT_OPTIONS.PriceDecroissant}">Prix (décroissant)</option>
+                    <option value="${PLANTS_SORT_OPTIONS.quantiteCroissant}">Quantité (croissante)</option>
+                    <option value="${PLANTS_SORT_OPTIONS.quantiteDecroissant}">Quantité (décroissante)</option>
+            </select>
+   ` 
+}
+
+
+ const PLANTS_SORT_OPTIONS= {
+        NameCroissant : 'name-croisant',
+        NameDecroissant : 'name-decroisant',
+        PriceCroissant : 'prix-croisant' , 
+        PriceDecroissant : 'prix-decroisant' , 
+        quantiteCroissant : 'quantite-croisant' , 
+        quantiteDecroissant : 'quantite-decroisant' , 
+    }
+
+export  function filterAvecTri(plants , sortBy){
+
+switch (sortBy) {
+    
+    case PLANTS_SORT_OPTIONS.NameCroissant:
+        plants.sort((a , b)=>   a.name.localeCompare(b.name))
+
+        
+        break;
+
+        case PLANTS_SORT_OPTIONS.NameDecroissant:
+        plants.sort((a , b)=>   b.name.localeCompare(a.name));
+        
+        
+        break;
+        case PLANTS_SORT_OPTIONS.PriceCroissant:
+        plants.sort((a , b)=>  a.price - b.price)
+        
+        
+        
+        break;
+        case PLANTS_SORT_OPTIONS.PriceDecroissant:
+        plants.sort((a , b)=>  b.price - a.price)
+      
+         
+        break;
+        case PLANTS_SORT_OPTIONS.quantiteCroissant:
+        plants.sort((a , b)=>  a.quantity - b.quantity)
+       
+        
+        break;
+        case PLANTS_SORT_OPTIONS.quantiteDecroissant:
+        plants.sort((a , b)=>  b.quantity - a.quantity)
+        
+        
+        break;
+
+    default: 
+    console.log("notn")
+        break;
+
+afficherAllPlants(plants)
+
+}
+}
+// export function filterAvecTri(plants , sortBy) {
+
+
+// // console.log("before" , plants)
+
+// performeSort(plants , sortBy);
+// // console.log( "after" , plants )
+// afficherAllPlants(plants);
+
+
+// }
+
+

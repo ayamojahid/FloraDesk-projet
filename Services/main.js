@@ -1,7 +1,10 @@
-import {afficherAllPlants , AjouterPlante ,AffichageBordTable , RecherchePlante , filterElementAvecCategories } from './ui.js'
+import {afficherAllPlants , AjouterPlante ,AffichageBordTable , RecherchePlante , filterElementAvecCategories 
+    ,filterAvecTri  ,selectTriOptions
+} from './ui.js'
 
 import { plants } from '../data/plants.js';
 
+document.addEventListener('DOMContentLoaded' , selectTriOptions())
 
 const divAffichage = document.querySelector('#divAffichage');
 
@@ -142,6 +145,7 @@ const triSelect = document.querySelector('#tri');
 
 btnReset.addEventListener('click' , ()=>{
     afficherAllPlants(plants);
+    AffichageBordTable(plants)
     recherchePlante.value="";
     categoris.value='all';
     triSelect.value='all';
@@ -149,10 +153,9 @@ btnReset.addEventListener('click' , ()=>{
 
 
 // rechercher
-
-
 recherchePlante.addEventListener('input' , ()=>{
-RecherchePlante(plants);    
+RecherchePlante(plants);
+ 
 })
 
 
@@ -160,4 +163,15 @@ RecherchePlante(plants);
 // filter avec option categories
 categoris.addEventListener('change' , ()=>{
     filterElementAvecCategories(plants);
+})
+
+
+const triOptions = document.querySelector('#tri');
+
+triOptions.addEventListener('change' , (e)=>{
+    
+const triValue = e.currentTarget.value
+
+filterAvecTri(plants ,triValue);
+afficherAllPlants(plants)
 })
