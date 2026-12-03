@@ -1,78 +1,100 @@
 
-// import { getData } from './api';
+import { getingData } from './api.js';
 
 import {villesMaroc} from '../data/cities.js';
 
 
-
-// async function afficher() {
-
-//     try{
-//       const data = await getData();
-//     console.log(data)
-//     }
-//     catch(error){
-//     console.log(error)
-//     }
-
-// }
-
-const villeInput = document.querySelector('#ville');
-console.log("rkjvbz")
+const VILLE_SELECT = document.querySelector('#ville');
 
 
 
-villeInput.addEventListener('input' , (e)=>{
-const villeInput =  e.currentTarget.value.trim().toLowerCase();
+// remplir les options avec les villes selectioner dapres table de ville
+function ensembleVille (){
+    villesMaroc.forEach((opt)=>{
+        const optionsVille = document.createElement('option') ;
+        optionsVille.textContent=opt.name;
+        optionsVille.value=opt.id;
+        optionsVille.dataset.latitude = opt.latitude;
+        optionsVille.dataset.longitude = opt.longitude;
+        VILLE_SELECT.append(optionsVille);
+    })
+}
+ensembleVille()
 
-console.log(villeInput)
 
 
+// importer la ville selectionner
+VILLE_SELECT.addEventListener('change' , async (e)=>{
 
-filterageElement(villeInput)
+    
+
+const optionVille = Number(e.target.value);
+
+
+if(optionVille != 0) {
+
+ const selectedVille = villesMaroc.find((opt)=>{
+    return optionVille === opt.id
 })
 
-const cityname = document.querySelector('#cityname');
-
-async function  filterageElement(ville) {
+// console.log(selectedVille)
 
 
- cityname.innerHTML = '';
+const lat = selectedVille.latitude;
+const long = selectedVille.longitude;
 
-const filtrageCity =  villesMaroc.filter((opt)=>{
-    return opt.name.toLowerCase().includes(ville)
-})
+const data = await getingData(lat , long)
+console.log(data.current);
+
+console.log(data)
 
 
-filtrageCity.forEach((opt)=>{
-cityname.innerHTML+=`
-     <option value="${opt.name}"  data-latitude="${opt.latitude}"
-            data-longitude="${opt.longitude}" data-id="${opt.id}"></option>`
-})
 
-console.log(filterageElement)
 
-// try{
-// const response = await getData(infoVille) ;
+// afficher temperature
+const temperatureApi = data.current.temperature_2m;
+const temperature = document.querySelector('#temperature');
+temperature.textContent = `${temperatureApi} °C`
 
-// }
-// catch{
 
-// }
 
-console.log(filtrageCity)
+// afficher vent 
+const ventApi = data.current.wind_speed_10m;
+const vent = document.querySelector('#vent');
+vent.textContent = `${ventApi} km/h`
+
+// precipitation
+const precipitationsApi = data.current.precipitation;
+const precipitations = document.querySelector('#precipitations');
+precipitations.textContent = `${precipitationsApi} mm`;
+
+// himidity
+const humidityApi = data.current.relative_humidity_2m
+const risquePluie = document.querySelector('#risquePluie');
+risquePluie.textContent = `${humidityApi} %`
+
 
 
 }
 
- villeInput.addEventListener('change' , (e)=>{
 
-       const valeur = e.currentTarget.value;
+else{
+temperature.textContent = `-- °C`
+vent.textContent = `--  km/h`
+precipitations.textContent = `--  mm`;
+risquePluie.textContent = `--  %`
 
-       console.log(valeur)
- } )
+}
 
+
+})
+
+ 
 
 
  
 
+// function afficher 
+function afficherDataMeteo() {
+
+}

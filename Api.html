@@ -7,10 +7,10 @@
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script  src="ServicesAPI/uiApi.js" type="module" defer></script>
 
-<script src="https://cdn.jsdelivr.net/npm/axios@<x.x.x>/dist/axios.min.js"></script>
+
 
 </head>
 <body>
@@ -72,11 +72,14 @@
                         </label>
                         
                      
-
+<!-- 
 <input type="text" name="city" list="cityname"  placeholder="Veuillez Entrez une ville" id="ville"  class="border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:border-[#2D8B70] focus:ring-2 focus:ring-[#5EEAD4]/30" >
     <datalist id="cityname">
-    </datalist>
+    </datalist> -->
 
+<select name="" id="ville"  class="border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:border-[#2D8B70] focus:ring-2 focus:ring-[#5EEAD4]/30" >  Veuillez Entrez une ville
+<option value="0">Choisir une ville</option>
+</select>
 
                     </div>
                     <button
@@ -91,7 +94,7 @@
             <!-- Informations de la ville -->
             <div class="mb-5">
                 <h2 id="nomVille" class="text-xl font-bold text-[#202B3C]">
-                    Berkane, Oriental, Maroc
+                     Oriental, Maroc
                 </h2>
                 <p id="descriptionMeteo" class="text-sm text-gray-500 mt-1">
                     <i class="fa-solid fa-cloud text-[#2D8B70] mr-1"></i>
