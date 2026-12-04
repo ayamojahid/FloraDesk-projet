@@ -108,10 +108,9 @@
         <!-- le tri  -->
         <div class="flex flex-col gap-2 flex-1">
             <label class="text-sm font-medium text-gray-700" id="sortLabel">Trier par</label>
-            
         </div>
 
-        <!-- reinetialiser -->
+        <!-- reset -->
       <button id="btn-reset"
     class="bg-[#202B3C] hover:bg-[#34445A] text-white px-5 py-2 rounded-lg cursor-pointer transition w-full sm:w-auto"
     <i class="fa-solid fa-rotate-left mr-1"></i>
@@ -146,6 +145,20 @@
 </div>
 </div>
 
+<div id="messageError" hidden class=" flex flex-col items-center justify-center text-center py-12 px-4 bg-white rounded-xl border border-gray-200 shadow-sm">
+
+    <i class="fa-solid fa-leaf text-5xl text-gray-300 mb-4"></i>
+
+    <h3 class="text-xl font-semibold text-gray-700 mb-2">
+        Aucune plante trouvée !
+    </h3>
+
+    <p class="text-sm text-gray-500">
+        Désolé, aucune plante ne correspond à votre recherche.
+        Essayez de modifier vos filtres.
+    </p>
+
+</div>
        
     
     <div id="divAffichage" class="flex flex-wrap p-6 gap-9 m-5 "></div>

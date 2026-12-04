@@ -203,11 +203,12 @@ const NewRecherche = table.filter((opt)=>{
     return opt.name.trim().toLowerCase().includes(element)
 })
 
-afficherAllPlants(NewRecherche);
-AffichageBordTable(NewRecherche);
+
+
 console.log(NewRecherche);
 
 console.log(element);
+return NewRecherche
 }
 
 
@@ -215,24 +216,28 @@ console.log(element);
 
 const category = document.querySelector('#categoris');
 
-export function filterElementAvecCategories(table) {
-
+export function filtrerElementAvecCategories(table) {
     
 const categoryValue = category.value;
 
-    if(categoryValue!="") {
+    if(categoryValue!="all") {
       const filterCategorie =  table.filter((opt)=>{
          return opt.category === categoryValue
         })
-        afficherAllPlants(filterCategorie)
-        AffichageBordTable(filterCategorie)
+     
+        
         console.log(filterCategorie)
+
+         return filterCategorie
     }
+   
+    return table
+   
 }
 
 
 
-
+// remplir les element de select opntions de tri
 export function selectTriOptions(){
     const sortLabel = document.querySelector('#sortLabel')
    sortLabel.innerHTML= `
@@ -258,9 +263,21 @@ export function selectTriOptions(){
         quantiteDecroissant : 'quantite-decroisant' , 
     }
 
-export  function filterAvecTri(plants , sortBy){
 
-switch (sortBy) {
+
+
+
+    // fonction de filrage
+export  function filterAvecTri(plants){
+
+const triValue = document.querySelector("#tri")
+
+    const valueOption = triValue.value;
+    console.log(valueOption)
+
+// console.log(valueOption)
+
+switch (valueOption) {
     
     case PLANTS_SORT_OPTIONS.NameCroissant:
         plants.sort((a , b)=>   a.name.localeCompare(b.name))
@@ -299,20 +316,38 @@ switch (sortBy) {
     console.log("notn")
         break;
 
-afficherAllPlants(plants)
 
 }
+return plants;
 }
-// export function filterAvecTri(plants , sortBy) {
 
 
-// // console.log("before" , plants)
 
-// performeSort(plants , sortBy);
-// // console.log( "after" , plants )
-// afficherAllPlants(plants);
+export function appliquerFilterSurTout(plants) {
 
+    messageError.hidden = true;
+    
+    let planteFitre = [...plants];
 
-// }
+    console.log("avant recherche :", planteFitre);
 
+    planteFitre = RecherchePlante(planteFitre);
 
+    console.log("apres recherche :", planteFitre);
+
+    planteFitre = filtrerElementAvecCategories(planteFitre);
+
+    console.log("apres catégorie :", planteFitre);
+
+    planteFitre = filterAvecTri(planteFitre);
+
+    console.log("apres tri :", planteFitre);
+
+    afficherAllPlants(planteFitre);
+    AffichageBordTable(planteFitre);
+
+        if (planteFitre.length === 0) {
+        messageError.hidden = false;
+    } 
+}
+  

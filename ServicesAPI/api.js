@@ -1,5 +1,3 @@
-
-
 export async function getingData(latitude , longitude) {
 
         const params = {
@@ -20,7 +18,7 @@ export async function getingData(latitude , longitude) {
         }
         }
         
-       const response = await axios.get("https://api.open-meteo.com/v1/forecast/",params);
+       const response = await axios.get("https://api.open-meteo.com/v1/forecast",params);
        return response.data;
     
 
