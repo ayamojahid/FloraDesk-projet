@@ -6,7 +6,7 @@ import { villesMaroc } from '../data/cities.js';
 
 const VILLE_SELECT = document.querySelector('#ville');
 
-
+// 
 
 // remplir les options avec les villes selectioner dapres table de ville
 function ensembleVille() {
@@ -17,17 +17,28 @@ function ensembleVille() {
         optionsVille.dataset.latitude = opt.latitude;
         optionsVille.dataset.longitude = opt.longitude;
         VILLE_SELECT.append(optionsVille);
+        
     })
 }
 ensembleVille()
 
+VILLE_SELECT.value  =   localStorage.getItem('villeSelectionner') ;
+
+
+
+console.log(typeof(VILLE_SELECT.value));
 
 
 // importer la ville selectionner
 const btnMeteo = document.querySelector('#btnMeteo');
 
 
-btnMeteo.addEventListener('click', () => afficherDataMeteo())
+btnMeteo.addEventListener('click', () => {
+
+
+afficherDataMeteo()
+
+} )
 
 
 
@@ -55,6 +66,9 @@ console.log(optionVille);
         const lat = selectedVille.latitude;
         const long = selectedVille.longitude;
 
+        
+localStorage.setItem('villeSelectionner' , selectedVille.id);
+// console.log("ana local" ,  typeof(selectedVille.id));
 
 
         try {
@@ -96,6 +110,7 @@ console.log(optionVille);
         }
         finally{
             loadingDiv.hidden = true;
+            
 
         }
 
@@ -104,6 +119,7 @@ console.log(optionVille);
 
     }else {
         console.log('vjh')
+        localStorage.removeItem('villeSelectionner')
         temperature.textContent = "-- °C"
         vent.textContent = `--  km/h`
         precipitations.textContent = `--  mm`;
