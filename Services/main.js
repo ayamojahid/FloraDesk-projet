@@ -87,6 +87,7 @@ Swal.fire({
 // Modifier 
 divAffichage.addEventListener('click' , (e)=>{
 const btnModifier = e.target.closest(".btnModifier");
+
 if(btnModifier) {
     console.log(btnModifier.dataset.id);
     const idModifier = btnModifier.dataset.id;
@@ -107,19 +108,34 @@ if(btnModifier) {
      document.querySelector('[name="price"]').value = plants[indexModifier].price
      document.querySelector('[name="image"]').value = plants[indexModifier].image
 
+     document.querySelector('[name="nom"]').disabled=true
+     document.querySelector('[name="image"]').disabled=true
+     document.querySelector('[name="exposition"]').disabled=true
+     
+
 
 const modifierPlantsBtn = document.querySelector('#btn-modifierInModal');
 console.log(modifierPlantsBtn)
 modifierPlantsBtn.addEventListener('click', ()=>{
 
-plants[indexModifier].name = document.querySelector('[name="nom"]').value ;
+// plants[indexModifier].name = document.querySelector('[name="nom"]').value ;
+
+document.querySelector('[name="nom"]').readOnly = true;
 plants[indexModifier].category = document.querySelector('[name="category"]').value;
+plants[indexModifier].quantity =Number(document.querySelector('[name="quantity"]').value)
+plants[indexModifier].price = Number(document.querySelector('[name="price"]').value)
+
+// console.log(typeof(document.querySelector('[name="price"]').value))
+// console.log(typeof(Number(document.querySelector('[name="quantity"]').value)))
+
 plants[indexModifier].exposition =  document.querySelector('[name="exposition"]').value;
-plants[indexModifier].quantity = document.querySelector('[name="quantity"]').value
-plants[indexModifier].price = document.querySelector('[name="price"]').value
+
 plants[indexModifier].image = document.querySelector('[name="image"]').value
 
+// console.log("ana plants new" , plants)
+AffichageBordTable(plants);
 afficherAllPlants(plants);
+
 modal.close();
 Swal.fire({
   title: "Votre modification est bien fait !",
@@ -178,3 +194,4 @@ appliquerFilterSurTout(plants)
 
 // afficherAllPlants(plants)
 })
+

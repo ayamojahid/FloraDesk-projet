@@ -10,7 +10,7 @@ divAffichage.innerHTML = '';
 
 
         const divElementPlants = document.createElement('div');
-        divElementPlants.classList = 'rounded-xl bg-white border border-gray-200 shadow-sm p-2';
+        divElementPlants.classList = 'w-75 ml-4 rounded-xl bg-white border border-gray-200 shadow-sm p-2';
 
         const image = document.createElement('img');
         image.classList = 'w-full h-48 object-cover rounded-lg mb-3';
@@ -162,33 +162,38 @@ reference.textContent="";
 quantiteGloble.textContent="";
 Prixtotal.textContent="";
 
-reference.textContent =  table.length;
 
+let totalElement = 0 ;
 let QU = 0
 let calculePrix = 0;
 
+// const element = table.forEach((element)=>{
+//     if(element.quantity > 0 ) {
+//         totalElement++
+//     }
+// })
+
+
+
 
 table.forEach((element)=>{
-QU += element.quantity;
 
+if(element.quantity > 0)  totalElement++;
+
+QU += element.quantity;
 
 calculePrix = element.quantity * element.price + calculePrix;
 
  quantiteGloble.textContent =QU;
  Prixtotal.textContent = `${calculePrix} DH` ;
-         
+reference.textContent =  totalElement;
 
 // console.log(calculePrix)
-
-
 //  console.log(QU)
-
-
 // console.log(typeof(element.quantity))
 })
-
-
 }
+
 
 
 
@@ -230,8 +235,11 @@ const categoryValue = category.value;
 
          return filterCategorie
     }
-   
-    return table
+    else{
+        return table
+        
+    }
+    
    
 }
 

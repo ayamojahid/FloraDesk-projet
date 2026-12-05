@@ -22,11 +22,11 @@ function ensembleVille() {
 }
 ensembleVille()
 
-VILLE_SELECT.value  =   localStorage.getItem('villeSelectionner') ;
+// VILLE_SELECT.value  =   localStorage.getItem('villeSelectionner') ;
 
 
 
-console.log(typeof(VILLE_SELECT.value));
+// console.log(typeof(VILLE_SELECT.value));
 
 
 // importer la ville selectionner
@@ -48,11 +48,10 @@ const loadingDiv = document.querySelector('#loadingDiv');
 
 
 async function afficherDataMeteo() {
-
 const VILLE_SELECT = document.querySelector('#ville');
 let optionVille = Number(VILLE_SELECT.value);
 console.log(optionVille);
-
+ 
 
     if (optionVille != 0) {
 
@@ -67,7 +66,7 @@ console.log(optionVille);
         const long = selectedVille.longitude;
 
         
-localStorage.setItem('villeSelectionner' , selectedVille.id);
+// localStorage.setItem('villeSelectionner' , selectedVille.id);
 // console.log("ana local" ,  typeof(selectedVille.id));
 
 
@@ -119,7 +118,7 @@ localStorage.setItem('villeSelectionner' , selectedVille.id);
 
     }else {
         console.log('vjh')
-        localStorage.removeItem('villeSelectionner')
+        // localStorage.removeItem('villeSelectionner')
         temperature.textContent = "-- °C"
         vent.textContent = `--  km/h`
         precipitations.textContent = `--  mm`;
