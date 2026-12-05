@@ -85,66 +85,85 @@ Swal.fire({
 
 
 // Modifier 
-divAffichage.addEventListener('click' , (e)=>{
-const btnModifier = e.target.closest(".btnModifier");
 
-if(btnModifier) {
-    console.log(btnModifier.dataset.id);
-    const idModifier = btnModifier.dataset.id;
-    modal.showModal();
-    document.querySelector('#btnAjoutPlante').hidden = true;
-    document.querySelector('#btn-modifierInModal').hidden = false;
-    
-    const indexModifier = plants.findIndex((opt)=>{
-        return idModifier === opt.id
-    })
+const nomInput = document.querySelector('[name="nom"]');
+const categoryInput = document.querySelector('[name="category"]');
+const expositionInput = document.querySelector('[name="exposition"]');
+const quantityInput = document.querySelector('[name="quantity"]');
+const priceInput = document.querySelector('[name="price"]');
+const imageInput = document.querySelector('[name="image"]');
 
-    console.log(plants[indexModifier]);
-
-     document.querySelector('[name="nom"]').value = plants[indexModifier].name;
-     document.querySelector('[name="category"]').value = plants[indexModifier].category
-     document.querySelector('[name="exposition"]').value = plants[indexModifier].exposition
-     document.querySelector('[name="quantity"]').value = plants[indexModifier].quantity
-     document.querySelector('[name="price"]').value = plants[indexModifier].price
-     document.querySelector('[name="image"]').value = plants[indexModifier].image
-
-     document.querySelector('[name="nom"]').disabled=true
-     document.querySelector('[name="image"]').disabled=true
-     document.querySelector('[name="exposition"]').disabled=true
-     
-
-
+const btnAjoutPlante = document.querySelector('#btnAjoutPlante');
 const modifierPlantsBtn = document.querySelector('#btn-modifierInModal');
-console.log(modifierPlantsBtn)
-modifierPlantsBtn.addEventListener('click', ()=>{
 
-// plants[indexModifier].name = document.querySelector('[name="nom"]').value ;
+divAffichage.addEventListener('click', (e) => {
+    const btnModifier = e.target.closest(".btnModifier");
 
-document.querySelector('[name="nom"]').readOnly = true;
-plants[indexModifier].category = document.querySelector('[name="category"]').value;
-plants[indexModifier].quantity =Number(document.querySelector('[name="quantity"]').value)
-plants[indexModifier].price = Number(document.querySelector('[name="price"]').value)
+    if (btnModifier) {
+        console.log(btnModifier.dataset.id);
 
-// console.log(typeof(document.querySelector('[name="price"]').value))
-// console.log(typeof(Number(document.querySelector('[name="quantity"]').value)))
+        const idModifier = btnModifier.dataset.id;
 
-plants[indexModifier].exposition =  document.querySelector('[name="exposition"]').value;
+        modal.showModal();
 
-plants[indexModifier].image = document.querySelector('[name="image"]').value
+        btnAjoutPlante.hidden = true;
+        modifierPlantsBtn.hidden = false;
 
-// console.log("ana plants new" , plants)
-AffichageBordTable(plants);
-afficherAllPlants(plants);
+        const indexModifier = plants.findIndex((opt) => {
+            return idModifier === opt.id;
+        });
 
-modal.close();
-Swal.fire({
-  title: "Votre modification est bien fait !",
-  text: "You clicked the button!",
-  icon: "success"
+        console.log(plants[indexModifier]);
+
+        nomInput.value = plants[indexModifier].name;
+        categoryInput.value = plants[indexModifier].category;
+        expositionInput.value = plants[indexModifier].exposition;
+        quantityInput.value = plants[indexModifier].quantity;
+        priceInput.value = plants[indexModifier].price;
+        imageInput.value = plants[indexModifier].image;
+
+        // document.querySelector('[name="nom"]').disabled = true;
+        // document.querySelector('[name="image"]').disabled = true;
+        // document.querySelector('[name="exposition"]').disabled = true;
+
+        nomInput.readOnly = true;
+        expositionInput.readOnly = true;
+        imageInput.readOnly = true;
+
+        console.log(modifierPlantsBtn);
+
+        modifierPlantsBtn.addEventListener('click', () => {
+
+            // plants[indexModifier].name = nomInput.value;
+
+            plants[indexModifier].category = categoryInput.value;
+            plants[indexModifier].quantity = Number(quantityInput.value);
+            plants[indexModifier].price = Number(priceInput.value);
+
+            // console.log(typeof(priceInput.value))
+            // console.log(typeof(Number(quantityInput.value)))
+
+            plants[indexModifier].exposition = expositionInput.value;
+
+            plants[indexModifier].image = imageInput.value;
+
+            // console.log("ana plants new", plants)
+
+            AffichageBordTable(plants);
+            afficherAllPlants(plants);
+
+            modal.close();
+
+            Swal.fire({
+                title: "Votre modification est bien fait !",
+                text: "You clicked the button!",
+                icon: "success"
+            });
+
+            console.log(plants);
+        });
+    }
 });
-console.log(plants);
-})
-} })
 
 
 
