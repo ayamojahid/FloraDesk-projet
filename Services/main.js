@@ -1,9 +1,9 @@
-import {afficherAllPlants , AjouterPlante ,AffichageBordTable   ,selectTriOptions , appliquerFilterSurTout
+import {afficherAllPlants , AjouterPlante ,AffichageBordTable   ,AfficheSelectTriOptions , appliquerFilterSurTout
 } from './ui.js'
 
 import { plants } from '../data/plants.js';
 
-selectTriOptions()
+AfficheSelectTriOptions()
 const divAffichage = document.querySelector('#divAffichage');
 
 // affichages des plants
@@ -13,7 +13,7 @@ AffichageBordTable(plants)
 
 
 // supprimer un element
-divAffichage.addEventListener('click' , (e)=>{
+divAffichage.addEventListener('click' , async (e)=>{
 const btnSupprimer = e.target.closest('.btnSupprimer');
 if(btnSupprimer) {
     // console.log(btnSupprimer.dataset.id)
@@ -22,7 +22,9 @@ if(btnSupprimer) {
   const indexASupprimer =  plants.findIndex((opt)=>{
         return  idBtnSupprimer === opt.id;
     })
-    Swal.fire({
+  
+
+const result = await Swal.fire({
     title: "Vous êtes sûr ?",
     text: "Voulez-vous supprimer cette tâche ?",
     icon: "warning",
@@ -30,9 +32,13 @@ if(btnSupprimer) {
     confirmButtonColor: "#3085d6",
     cancelButtonColor: "#d33",
     confirmButtonText: "Oui, supprimer"
-}).then((result)=>{
-     if (result.isConfirmed) {
-         if (indexASupprimer !== -1) {
+})
+
+
+
+console.log(result)
+if(result.isConfirmed) {
+     if (indexASupprimer !== -1) {
             plants.splice(indexASupprimer, 1);
             console.log(plants);
             afficherAllPlants(plants);
@@ -43,10 +49,11 @@ if(btnSupprimer) {
                         text: "Votre plante a été supprimée.",
                         icon: "success"
                     });
-        }
-     }
+        } 
+}
 
-})
+
+
    
 }
 })
@@ -174,7 +181,7 @@ divAffichage.addEventListener('click', (e) => {
 const btnReset = document.querySelector('#btn-reset');
 const recherchePlante = document.querySelector("#recherchePlante");
 const categoris = document.querySelector('#categoris');
-const triSelect = document.querySelector('#tri');
+const triSelect = document.querySelector('#triSelect');
 
 btnReset.addEventListener('click' , ()=>{
     afficherAllPlants(plants);
@@ -202,9 +209,9 @@ appliquerFilterSurTout(plants)
 })
 
 
-const triOptions = document.querySelector('#tri');
 
-triOptions.addEventListener('change' , ()=>{
+
+triSelect.addEventListener('change' , ()=>{
     
 //  const triValue = e.currentTarget.value
 

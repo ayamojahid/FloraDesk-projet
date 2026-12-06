@@ -184,25 +184,26 @@ QU += element.quantity;
 
 calculePrix = element.quantity * element.price + calculePrix;
 
- quantiteGloble.textContent =QU;
- Prixtotal.textContent = `${calculePrix} DH` ;
-reference.textContent =  totalElement;
+
 
 // console.log(calculePrix)
 //  console.log(QU)
 // console.log(typeof(element.quantity))
 })
+ quantiteGloble.textContent =QU;
+ Prixtotal.textContent = `${calculePrix} DH` ;
+reference.textContent =  totalElement;
 }
 
 
 
 
 // Fonction rechercher par input 
-const recherchePlante = document.querySelector("#recherchePlante");
+const recherchePlanteInput  = document.querySelector("#recherchePlante");
 
 export function RecherchePlante(table){
 
-const element = recherchePlante.value.trim().toLowerCase();
+const element = recherchePlanteInput.value.trim().toLowerCase();
 
 const NewRecherche = table.filter((opt)=>{
     return opt.name.trim().toLowerCase().includes(element)
@@ -243,25 +244,6 @@ const categoryValue = category.value;
    
 }
 
-
-
-// remplir les element de select opntions de tri
-export function selectTriOptions(){
-    const sortLabel = document.querySelector('#sortLabel')
-   sortLabel.innerHTML= `
-     <select id="tri" class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-green-600">
-                    <option value="all">Trier par</option>
-                    <option value="${PLANTS_SORT_OPTIONS.NameCroissant}">Nom (A-Z)</option>
-                    <option value="${PLANTS_SORT_OPTIONS.NameDecroissant}">Nom (Z-A)</option>
-                    <option value="${PLANTS_SORT_OPTIONS.PriceCroissant}">Prix (croissant)</option>
-                    <option value="${PLANTS_SORT_OPTIONS.PriceDecroissant}">Prix (décroissant)</option>
-                    <option value="${PLANTS_SORT_OPTIONS.quantiteCroissant}">Quantité (croissante)</option>
-                    <option value="${PLANTS_SORT_OPTIONS.quantiteDecroissant}">Quantité (décroissante)</option>
-            </select>
-   ` 
-}
-
-
  const PLANTS_SORT_OPTIONS= {
         NameCroissant : 'name-croisant',
         NameDecroissant : 'name-decroisant',
@@ -271,6 +253,47 @@ export function selectTriOptions(){
         quantiteDecroissant : 'quantite-decroisant' , 
     }
 
+    const SORT_LABELS = {
+    NameCroissant: 'Nom (A-Z)',
+    NameDecroissant: 'Nom (Z-A)',
+    PriceCroissant: 'Prix (croissant)',
+    PriceDecroissant: 'Prix (décroissant)',
+    quantiteCroissant: 'Quantité (croissante)',
+    quantiteDecroissant: 'Quantité (décroissante)',
+};
+
+
+// remplir les element de select opntions de tri
+export function AfficheSelectTriOptions(){
+    const sortLabel = document.querySelector('#sortLabel')
+    const triSelect = document.querySelector('#triSelect')
+
+   for (let key in PLANTS_SORT_OPTIONS) {
+    const option = document.createElement('option')
+     option.value = PLANTS_SORT_OPTIONS[key];
+     option.textContent= SORT_LABELS[key];
+
+     triSelect.append(option)
+
+     
+   }
+
+//    sortLabel.innerHTML= `
+//      <select id="triSelect" class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-green-600">
+//                     <option value="all">Trier par</option>
+//                     <option value="${PLANTS_SORT_OPTIONS.NameCroissant}">Nom (A-Z)</option>
+//                     <option value="${PLANTS_SORT_OPTIONS.NameDecroissant}">Nom (Z-A)</option>
+//                     <option value="${PLANTS_SORT_OPTIONS.PriceCroissant}">Prix (croissant)</option>
+//                     <option value="${PLANTS_SORT_OPTIONS.PriceDecroissant}">Prix (décroissant)</option>
+//                     <option value="${PLANTS_SORT_OPTIONS.quantiteCroissant}">Quantité (croissante)</option>
+//                     <option value="${PLANTS_SORT_OPTIONS.quantiteDecroissant}">Quantité (décroissante)</option>
+//             </select>
+//    ` 
+}
+
+
+
+
 
 
 
@@ -278,9 +301,9 @@ export function selectTriOptions(){
     // fonction de filrage
 export  function filterAvecTri(plants){
 
-const triValue = document.querySelector("#tri")
+const triSelect = document.querySelector("#triSelect")
 
-    const valueOption = triValue.value;
+    const valueOption = triSelect.value;
     console.log(valueOption)
 
 // console.log(valueOption)
@@ -330,6 +353,7 @@ return plants;
 }
 
 
+const messageError = document.querySelector('#messageError');
 
 export function appliquerFilterSurTout(plants) {
 

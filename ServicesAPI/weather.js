@@ -1,133 +1,183 @@
 
 import { getingData } from './api.js';
-
 import { villesMaroc } from '../data/cities.js';
 
 
+
+// selectionner les elements html
+
 const VILLE_SELECT = document.querySelector('#ville');
 
-// 
+const btnMeteo = document.querySelector('#btnMeteo');
+const retry = document.querySelector('#retry');
 
-// remplir les options avec les villes selectioner dapres table de ville
+const errordiv = document.querySelector('#errorDiv');
+const loadingDiv = document.querySelector('#loadingDiv');
+const conseilMeteo = document.querySelector('#conseilMeteo');
+
+const temperature = document.querySelector('#temperature');
+const vent = document.querySelector('#vent');
+const precipitations = document.querySelector('#precipitations');
+const risquePluie = document.querySelector('#risquePluie');
+
+
+
+// remplir  select avec ville
+
+
 function ensembleVille() {
+
     villesMaroc.forEach((opt) => {
+
         const optionsVille = document.createElement('option');
+
         optionsVille.textContent = opt.name;
         optionsVille.value = opt.id;
+
         optionsVille.dataset.latitude = opt.latitude;
         optionsVille.dataset.longitude = opt.longitude;
+
         VILLE_SELECT.append(optionsVille);
-        
-    })
+
+    });
+
 }
-ensembleVille()
 
-// VILLE_SELECT.value  =   localStorage.getItem('villeSelectionner') ;
-
-
-
-// console.log(typeof(VILLE_SELECT.value));
-
-
-// importer la ville selectionner
-const btnMeteo = document.querySelector('#btnMeteo');
-
-
-btnMeteo.addEventListener('click', () => {
-
-
-afficherDataMeteo()
-
-} )
+ensembleVille();
 
 
 
-const retry = document.getElementById("retry");
-const errordiv = document.getElementById("errorDiv");
-const loadingDiv = document.querySelector('#loadingDiv');
+// afficher meteo
 
 
 async function afficherDataMeteo() {
-const VILLE_SELECT = document.querySelector('#ville');
-let optionVille = Number(VILLE_SELECT.value);
-console.log(optionVille);
- 
 
-    if (optionVille != 0) {
+    conseilMeteo.textContent = '';
+
+    const optionVille = Number(VILLE_SELECT.value);
+
+    console.log(optionVille);
+
+    // verifier la ville select
+
+    if (optionVille !== 0) {
 
         const selectedVille = villesMaroc.find((opt) => {
-            return optionVille === opt.id
-        })
-
-        // console.log(selectedVille)
-
+            return optionVille === opt.id;
+        });
 
         const lat = selectedVille.latitude;
         const long = selectedVille.longitude;
 
-        
-// localStorage.setItem('villeSelectionner' , selectedVille.id);
-// console.log("ana local" ,  typeof(selectedVille.id));
-
-
         try {
 
+            // afficher chargement et hide le erreur
+
             loadingDiv.hidden = false;
-            errordiv.hidden = true
+            errordiv.hidden = true;
+
+            // data de api
+
             const data = await getingData(lat, long);
 
-            //   console.log(data.current);
-            // console.log(data)
+          
+            //  temperature
+         
 
-
-            // afficher temperature
             const temperatureApi = data.current.temperature_2m;
-            const temperature = document.querySelector('#temperature');
-            temperature.textContent = `${temperatureApi} °C`
+
+            temperature.textContent = `${temperatureApi} °C`;
 
 
+          
+            // vent
+        
 
-            // afficher vent 
             const ventApi = data.current.wind_speed_10m;
-            const vent = document.querySelector('#vent');
-            vent.textContent = `${ventApi} km/h`
 
-            // precipitation
+            vent.textContent = `${ventApi} km/h`;
+
+
+        //  precipitation
+
             const precipitationsApi = data.current.precipitation;
-            const precipitations = document.querySelector('#precipitations');
+
             precipitations.textContent = `${precipitationsApi} mm`;
 
-            // himidity
-            const humidityApi = data.current.relative_humidity_2m
-            const risquePluie = document.querySelector('#risquePluie');
-            risquePluie.textContent = `${humidityApi} %`
+
+            // humidite
+
+            const humidityApi = data.current.relative_humidity_2m;
+
+            risquePluie.textContent = `${humidityApi} %`;
+
+
+        //    conseil
+
+            const messageWeather = afficheMessageWeather(
+                temperatureApi,
+                precipitationsApi,
+                ventApi
+            );
+
+            conseilMeteo.textContent = messageWeather;
+
         } catch {
-            // console.log("error de " , error.message)
 
-            errordiv.hidden = false
 
-        }
-        finally{
-            loadingDiv.hidden = true;
+            errordiv.hidden = false;
+
+        } finally {
+
             
 
+            loadingDiv.hidden = true;
+
         }
 
+    } else {
 
+    //    si aucun ville select
 
+        console.log('vjh');
 
-    }else {
-        console.log('vjh')
-        // localStorage.removeItem('villeSelectionner')
-        temperature.textContent = "-- °C"
-        vent.textContent = `--  km/h`
-        precipitations.textContent = `--  mm`;
-        risquePluie.textContent = `--  %`
+        temperature.textContent = '-- °C';
+        vent.textContent = '-- km/h';
+        precipitations.textContent = '-- mm';
+        risquePluie.textContent = '-- %';
 
     }
 
 }
 
 
+// messege de meteo
 
-retry.addEventListener('click', afficherDataMeteo)
+function afficheMessageWeather(temperature, precipitation, vent) {
+
+    if (temperature >= 35) {
+        return "Forte chaleur : surveiller l'hydratation des plantes.";
+    }
+
+    if (temperature <= 5) {
+        return "Froid : protéger les plantes sensibles.";
+    }
+
+    if (precipitation > 0) {
+        return "Pluie détectée : vérifier l'humidité du sol avant d'arroser.";
+    }
+
+    if (vent >= 30) {
+        return "Vent fort : protéger les plantes fragiles.";
+    }
+
+    return "Conditions normales : maintenir l'entretien habituel.";
+
+}
+
+
+// les events
+
+btnMeteo.addEventListener('click', afficherDataMeteo);
+
+retry.addEventListener('click', afficherDataMeteo);
