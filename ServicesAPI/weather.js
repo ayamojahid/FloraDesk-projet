@@ -20,11 +20,11 @@ const vent = document.querySelector('#vent');
 const precipitations = document.querySelector('#precipitations');
 const risquePluie = document.querySelector('#risquePluie');
 
+const nomVille = document.querySelector('#nomVille');
+
 
 
 // remplir  select avec ville
-
-
 function ensembleVille() {
 
     villesMaroc.forEach((opt) => {
@@ -45,6 +45,23 @@ function ensembleVille() {
 
 ensembleVille();
 
+VILLE_SELECT.addEventListener('change' , (e)=>{
+   const selectedValue = e.currentTarget.value
+   console.log(selectedValue)
+   
+    if(selectedValue == 0) {
+   return nomVille.textContent = ` Oriental, Maroc`
+   }
+
+
+   const nomDeVille = villesMaroc.find((ville)=>{
+    return selectedValue == ville.id
+   })
+  
+   nomVille.textContent = `${nomDeVille.name} Oriental, Maroc`
+
+  
+})
 
 
 // afficher meteo
