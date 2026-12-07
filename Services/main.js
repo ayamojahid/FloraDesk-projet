@@ -63,7 +63,7 @@ const modal = document.querySelector('#dialogAjout');
 
 const btnAjoutModal = document.querySelector('#btnAjout');
 
-btnAjoutModal.addEventListener('click' ,()=> modal.showModal());
+
 
 const btncloseModal = document.querySelector('#btn-closeModal')
 
@@ -73,9 +73,35 @@ btncloseModal.addEventListener('click' , ()=> modal.close())
 
 // Ajouter
 const formModalAjout = document.querySelector("#formModalAjoute");
+btnAjoutModal.addEventListener('click', () => {
 
+    formModalAjout.reset();
 
+    nomInput.readOnly = false;
+    expositionInput.readOnly = false;
+    imageInput.readOnly = false;
 
+    btnAjoutPlante.hidden = false;
+    modifierPlantsBtn.hidden = true;
+
+    modal.showModal();
+
+});
+
+// Ajouter
+formModalAjout.addEventListener('submit' , (e)=>{
+e.preventDefault();
+if(AjouterPlante(plants)) {
+afficherAllPlants(plants)
+AffichageBordTable(plants)
+modal.close();
+Swal.fire({
+  title: "Plante creer avec success!",
+  text: "You clicked the button!",
+  icon: "success"
+});
+}
+})
 
 
 // Modifier 
@@ -91,8 +117,6 @@ const btnAjoutPlante = document.querySelector('#btnAjoutPlante');
 const modifierPlantsBtn = document.querySelector('#btn-modifierInModal');
 
 divAffichage.addEventListener('click', (e) => {
-formModalAjout.reset() 
-
     const btnModifier = e.target.closest(".btnModifier");
 
     if (btnModifier) {
@@ -149,15 +173,13 @@ formModalAjout.reset()
             afficherAllPlants(plants);
 
             modal.close();
-            
 
             Swal.fire({
                 title: "Votre modification est bien fait !",
                 text: "You clicked the button!",
                 icon: "success"
             });
-formModalAjout.reset() 
-            
+
             console.log(plants);
         });
     }
@@ -165,25 +187,7 @@ formModalAjout.reset()
 
 
 
-// Ajouter
-formModalAjout.addEventListener('submit' , (e)=>{
-e.preventDefault();
-if(AjouterPlante(plants)) {
-     nomInput.readOnly = false;
-        expositionInput.readOnly = false;
-        imageInput.readOnly = false;
-afficherAllPlants(plants)
-AffichageBordTable(plants)
 
-modal.close();
-Swal.fire({
-  title: "Plante creer avec success!",
-  text: "You clicked the button!",
-  icon: "success"
-});
-formModalAjout.reset() 
-}
-})
 
 
 // btn reset
