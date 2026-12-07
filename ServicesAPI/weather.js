@@ -58,7 +58,7 @@ VILLE_SELECT.addEventListener('change' , (e)=>{
     return selectedValue == ville.id
    })
   
-   nomVille.textContent = `${nomDeVille.name} Oriental, Maroc`
+   nomVille.textContent = `${nomDeVille.name} , Maroc`
 
   
 })

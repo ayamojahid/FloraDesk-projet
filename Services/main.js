@@ -75,20 +75,7 @@ btncloseModal.addEventListener('click' , ()=> modal.close())
 const formModalAjout = document.querySelector("#formModalAjoute");
 
 
-// Ajouter
-formModalAjout.addEventListener('submit' , (e)=>{
-e.preventDefault();
-if(AjouterPlante(plants)) {
-afficherAllPlants(plants)
-AffichageBordTable(plants)
-modal.close();
-Swal.fire({
-  title: "Plante creer avec success!",
-  text: "You clicked the button!",
-  icon: "success"
-});
-}
-})
+
 
 
 // Modifier 
@@ -104,6 +91,8 @@ const btnAjoutPlante = document.querySelector('#btnAjoutPlante');
 const modifierPlantsBtn = document.querySelector('#btn-modifierInModal');
 
 divAffichage.addEventListener('click', (e) => {
+formModalAjout.reset() 
+
     const btnModifier = e.target.closest(".btnModifier");
 
     if (btnModifier) {
@@ -160,13 +149,15 @@ divAffichage.addEventListener('click', (e) => {
             afficherAllPlants(plants);
 
             modal.close();
+            
 
             Swal.fire({
                 title: "Votre modification est bien fait !",
                 text: "You clicked the button!",
                 icon: "success"
             });
-
+formModalAjout.reset() 
+            
             console.log(plants);
         });
     }
@@ -174,7 +165,25 @@ divAffichage.addEventListener('click', (e) => {
 
 
 
+// Ajouter
+formModalAjout.addEventListener('submit' , (e)=>{
+e.preventDefault();
+if(AjouterPlante(plants)) {
+     nomInput.readOnly = false;
+        expositionInput.readOnly = false;
+        imageInput.readOnly = false;
+afficherAllPlants(plants)
+AffichageBordTable(plants)
 
+modal.close();
+Swal.fire({
+  title: "Plante creer avec success!",
+  text: "You clicked the button!",
+  icon: "success"
+});
+formModalAjout.reset() 
+}
+})
 
 
 // btn reset
