@@ -11,6 +11,7 @@ divAffichage.innerHTML = '';
 
         const divElementPlants = document.createElement('div');
         divElementPlants.classList = 'w-75 ml-4 rounded-xl bg-white border border-gray-200 shadow-sm p-2';
+        divElementPlants.dataset.id=element.id
 
         const image = document.createElement('img');
         image.classList = 'w-full h-48 object-cover rounded-lg mb-3';
@@ -174,20 +175,19 @@ let calculePrix = 0;
 // })
 
 
-table.forEach((element)=>{
+table.forEach((element) => {
 
-if(element.quantity > 0)  totalElement++;
+    if (Number(element.quantity) > 0) {
+        totalElement++;
+    }
 
-QU += element.quantity;
+    QU += Number(element.quantity);
 
-calculePrix = element.quantity * element.price + calculePrix;
+    calculePrix += Number(element.quantity) * Number(element.price);
+
+});
 
 
-
-// console.log(calculePrix)
-//  console.log(QU)
-// console.log(typeof(element.quantity))
-})
  quantiteGloble.textContent =QU;
  Prixtotal.textContent = `${calculePrix} DH` ;
 reference.textContent =  totalElement;
