@@ -4,7 +4,7 @@ import { villesMaroc } from '../data/cities.js';
 
 
 
-// selectionner les elements html
+
 
 const VILLE_SELECT = document.querySelector('#ville');
 
@@ -24,7 +24,7 @@ const nomVille = document.querySelector('#nomVille');
 
 
 
-// remplir  select avec ville
+
 function ensembleVille() {
 
     villesMaroc.forEach((opt) => {
@@ -88,7 +88,7 @@ async function afficherDataMeteo() {
 
         try {
 
-            // afficher chargement et hide le erreur
+            
 
             loadingDiv.hidden = false;
             errordiv.hidden = true;
@@ -98,7 +98,7 @@ async function afficherDataMeteo() {
             const data = await getingData(lat, long);
 
           
-            //  temperature
+           
          
 
             const temperatureApi = data.current.temperature_2m;
@@ -107,7 +107,6 @@ async function afficherDataMeteo() {
 
 
           
-            // vent
         
 
             const ventApi = data.current.wind_speed_10m;
@@ -115,21 +114,18 @@ async function afficherDataMeteo() {
             vent.textContent = `${ventApi} km/h`;
 
 
-        //  precipitation
 
             const precipitationsApi = data.current.precipitation;
 
             precipitations.textContent = `${precipitationsApi} mm`;
 
 
-            // humidite
 
             const humidityApi = data.current.relative_humidity_2m;
 
             risquePluie.textContent = `${humidityApi} %`;
 
 
-        //    conseil
 
             const messageWeather = afficheMessageWeather(
                 temperatureApi,
@@ -156,7 +152,7 @@ async function afficherDataMeteo() {
 
     //    si aucun ville select
 
-        console.log('vjh');
+        // console.log('vjh');
 
         temperature.textContent = '-- °C';
         vent.textContent = '-- km/h';
@@ -193,7 +189,7 @@ function afficheMessageWeather(temperature, precipitation, vent) {
 }
 
 
-// les events
+
 
 btnMeteo.addEventListener('click', afficherDataMeteo);
 

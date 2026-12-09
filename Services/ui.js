@@ -174,8 +174,6 @@ let calculePrix = 0;
 // })
 
 
-
-
 table.forEach((element)=>{
 
 if(element.quantity > 0)  totalElement++;
@@ -361,19 +359,16 @@ export function appliquerFilterSurTout(plants) {
     
     let planteFitre = [...plants];
 
-    console.log("avant recherche :", planteFitre);
+    // console.log("avantrecherche", planteFitre);
 
     planteFitre = RecherchePlante(planteFitre);
 
-    console.log("apres recherche :", planteFitre);
 
     planteFitre = filtrerElementAvecCategories(planteFitre);
 
-    console.log("apres catégorie :", planteFitre);
 
     planteFitre = filterAvecTri(planteFitre);
 
-    console.log("apres tri :", planteFitre);
 
     afficherAllPlants(planteFitre);
     AffichageBordTable(planteFitre);
